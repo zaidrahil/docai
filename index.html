@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Summarize and search a text document in your browser.">
+  <title>DocAI · Document reader</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="reader.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>DocAI</h1><p>Read the main points, then jump to the lines they came from.</p></header>
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">Your document</h2>
+      <p>Paste English text or open a UTF-8 text or Markdown file. Your document stays in this tab.</p>
+      <div class="row"><label for="file">Open file</label><input id="file" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown"></div>
+      <label for="source">Document text</label>
+      <textarea id="source" rows="8" spellcheck="false" placeholder="Paste your document here…"></textarea>
+      <div class="row"><button id="analyze">Summarize</button><button class="secondary" id="sample">Try a sample</button><button class="secondary" id="clear">Clear</button></div>
+      <p id="status" role="status"></p>
+    </section>
+    <div id="results" hidden>
+      <section aria-labelledby="summary-title"><h2 id="summary-title">Summary</h2><ol id="summary"></ol></section>
+      <section aria-labelledby="search-title">
+        <h2 id="search-title">Find a passage</h2>
+        <form id="search"><label for="query">Words or a question from the document</label>
+          <div class="row"><input type="search" id="query" required placeholder="e.g. When do repairs start?"><button>Find</button></div>
+        </form>
+        <p id="search-status" role="status"></p><ol id="matches"></ol>
+      </section>
+      <section aria-labelledby="passages-title"><h2 id="passages-title">Source passages</h2><div id="passages"></div></section>
+    </div>
+  </main>
+</body>
+</html>
